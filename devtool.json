@@ -14,7 +14,7 @@
 		"openskynetwork"
 	],
 	"coverage": 90.2,
-	"devtoolVersion": "v0.0.0-20261207230732-2e7c39c53115",
+	"devtoolVersion": "v0.0.0-20261208224807-bd8661629eef",
 	"kind": "apilib",
 	"tools": {
 		"golangci-lint": "v2.15.0",
