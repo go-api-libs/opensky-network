@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"testing"
+	"time"
 
 	"github.com/go-api-libs/api"
 )
@@ -38,21 +39,21 @@ func TestFake_Unimplemented(t *testing.T) {
 	}
 
 	t.Run("ListAllStateVectors", func(t *testing.T) {
-		_, err := c.ListAllStateVectors(t.Context(), nil)
+		_, err := c.ListAllStateVectors(t.Context(), &ListAllStateVectorsParams{Lamax: "sample", Lamin: "sample", Lomax: "sample", Lomin: "sample"})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("ListAllFlights", func(t *testing.T) {
-		_, err := c.ListAllFlights(t.Context(), nil)
+		_, err := c.ListAllFlights(t.Context(), &ListAllFlightsParams{Begin: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), End: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("ListFlightsByAircraft", func(t *testing.T) {
-		_, err := c.ListFlightsByAircraft(t.Context(), nil)
+		_, err := c.ListFlightsByAircraft(t.Context(), &ListFlightsByAircraftParams{Begin: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), End: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), Icao24: ICAO24("sample")})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -97,20 +98,63 @@ func TestFake_Answered(t *testing.T) {
 	}
 
 	t.Run("ListAllStateVectors", func(t *testing.T) {
-		if _, err := c.ListAllStateVectors(t.Context(), nil); err != nil {
+		if _, err := c.ListAllStateVectors(t.Context(), &ListAllStateVectorsParams{Lamax: "sample", Lamin: "sample", Lomax: "sample", Lomin: "sample"}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("ListAllFlights", func(t *testing.T) {
-		if _, err := c.ListAllFlights(t.Context(), nil); err != nil {
+		if _, err := c.ListAllFlights(t.Context(), &ListAllFlightsParams{Begin: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), End: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("ListFlightsByAircraft", func(t *testing.T) {
-		if _, err := c.ListFlightsByAircraft(t.Context(), nil); err != nil {
+		if _, err := c.ListFlightsByAircraft(t.Context(), &ListFlightsByAircraftParams{Begin: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), End: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), Icao24: ICAO24("sample")}); err != nil {
 			t.Fatal(err)
+		}
+	})
+}
+
+// TestFake_BadRequest sends each parameter the server parses a value it cannot read, every other one valid: the
+// server must refuse the request before the fake is asked.
+func TestFake_BadRequest(t *testing.T) {
+	mux := http.NewServeMux()
+	RegisterService(UnimplementedService{}, mux, "/api")
+
+	t.Run("ListAllFlights/begin", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/flights/all?begin=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListAllFlights/end", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/flights/all?end=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListFlightsByAircraft/begin", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/flights/aircraft?begin=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
+		}
+	})
+
+	t.Run("ListFlightsByAircraft/end", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/flights/aircraft?end=x", nil))
+
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("got %d, want 400 Bad Request", rec.Code)
 		}
 	})
 }
