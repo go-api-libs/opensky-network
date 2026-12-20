@@ -134,7 +134,7 @@ func RegisterService(svc Service, mux *http.ServeMux, pathPrefix string) {
 	}
 }
 
-// parseListAllStateVectorsArgs reads the path and query parameters of ListAllStateVectors from req.
+// parseListAllStateVectorsArgs reads the parameters of ListAllStateVectors from req.
 func parseListAllStateVectorsArgs(req *http.Request) (params ListAllStateVectorsParams, err error) {
 	query := req.URL.Query()
 
@@ -156,7 +156,7 @@ func parseListAllStateVectorsArgs(req *http.Request) (params ListAllStateVectors
 	return params, nil
 }
 
-// parseListAllFlightsArgs reads the path and query parameters of ListAllFlights from req.
+// parseListAllFlightsArgs reads the parameters of ListAllFlights from req.
 func parseListAllFlightsArgs(req *http.Request) (params ListAllFlightsParams, err error) {
 	query := req.URL.Query()
 
@@ -180,7 +180,7 @@ func parseListAllFlightsArgs(req *http.Request) (params ListAllFlightsParams, er
 	return params, nil
 }
 
-// parseListFlightsByAircraftArgs reads the path and query parameters of ListFlightsByAircraft from req.
+// parseListFlightsByAircraftArgs reads the parameters of ListFlightsByAircraft from req.
 func parseListFlightsByAircraftArgs(req *http.Request) (params ListFlightsByAircraftParams, err error) {
 	query := req.URL.Query()
 
