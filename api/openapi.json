@@ -143,11 +143,11 @@
           },
           "estArrivalAirportHorizDistance": {
             "type": "integer",
-            "example": 0
+            "example": 56354
           },
           "estArrivalAirportVertDistance": {
             "type": "integer",
-            "example": 0
+            "example": 2292
           },
           "departureAirportCandidatesCount": {
             "type": "integer",
@@ -155,7 +155,7 @@
           },
           "arrivalAirportCandidatesCount": {
             "type": "integer",
-            "example": 0
+            "example": 42
           }
         },
         "required": [
