@@ -10,6 +10,7 @@ Retrieve state vectors, flights, and tracks for the whole network, a particular 
 - [**Go Reference**](https://pkg.go.dev/github.com/go-api-libs/opensky-network): API documentation.
 - [**API documentation**](https://openskynetwork.github.io/opensky-api/rest.html): The official API documentation.
 - [**OpenAPI Specification**](./api/openapi.json): The OpenAPI 3.1.0 specification.
+- [**freepublicapis.com**](https://freepublicapis.com/opensky-network-api): The catalog this library was started from.
 
 ## Contributing
 
