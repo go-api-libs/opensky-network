@@ -1,5 +1,5 @@
 {
-	"description": "Go library for the OpenSky Network API. Retrieve state vectors, flights, and tracks for the whole network, a particular sensor, or a specific aircraft. Rate limits apply for certain API calls, and restrictions vary for anonymous and OpenSky users.",
+	"description": "Go library for the OpenSky Network API: which aircraft are in the air now, where, how high and how fast, and which flights there were.",
 	"topics": [
 		"api",
 		"api-client",
@@ -16,6 +16,7 @@
 	"coverage": 90,
 	"devtoolVersion": "v0.0.0-20261229190914-d86fc817d2cb",
 	"kind": "apilib",
+	"reviewed": "2026-12-30T22:45:19Z",
 	"tools": {
 		"golangci-lint": "v2.16.0",
 		"govulncheck": "v1.11.0",
