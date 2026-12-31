@@ -3,11 +3,61 @@
 
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1.0-blue)](./api/openapi.json) [![Official Documentation](https://img.shields.io/badge/docs-API-blue)](https://openskynetwork.github.io/opensky-api/rest.html) ![API Health](https://img.shields.io/badge/API_health-75%25-green) [![Go Reference](https://pkg.go.dev/badge/github.com/go-api-libs/opensky-network.svg)](https://pkg.go.dev/github.com/go-api-libs/opensky-network) ![Code Coverage](https://img.shields.io/badge/coverage-90%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-Retrieve state vectors, flights, and tracks for the whole network, a particular sensor, or a specific aircraft. Rate limits apply for certain API calls, and restrictions vary for anonymous and OpenSky users.
+<h3 align="center">Where the planes are, in Go</h3>
+
+A Go client for the API of the [OpenSky Network](https://opensky-network.org), which collects what aircraft send about themselves from volunteers' receivers all over the world. It tells which planes are in the air now, where, how high and how fast, and which flights there were in the past hours.
+
+## Usage
+
+To install the library, use the following command:
+
+```shell
+go get github.com/go-api-libs/opensky-network/pkg/openskynetwork
+```
+
+The API needs no key, but limits how much it answers without an account.
+
+### Example: Planes over Switzerland
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/go-api-libs/opensky-network/pkg/openskynetwork"
+)
+
+func main() {
+	c, err := openskynetwork.NewClient()
+	if err != nil {
+		panic(err)
+	}
+
+	// without the bounds, the whole world
+	now, err := c.ListAllStateVectors(context.Background(), &openskynetwork.ListAllStateVectorsParams{
+		Lamin: "45.8389", Lamax: "47.8229",
+		Lomin: "5.9962", Lomax: "10.5226",
+	})
+	if err != nil {
+		panic(err)
+	}
+
+	for _, s := range now.States {
+		fmt.Printf("%s from %s at %.4f, %.4f\n", s.Callsign, s.OriginCountry, s.Latitude, s.Longitude)
+	}
+}
+```
+
+`ListAllFlights` lists the flights in an interval, and `ListFlightsByAircraft` those of one aircraft, by the address of
+its transponder. For tests, package `openskynetworktest` starts a server that answers as your test says, and a client
+that calls it.
 
 ## Additional Information
 
 - [**Go Reference**](https://pkg.go.dev/github.com/go-api-libs/opensky-network): API documentation.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
 - [**API documentation**](https://openskynetwork.github.io/opensky-api/rest.html): The official API documentation.
 - [**OpenAPI Specification**](./api/openapi.json): The OpenAPI 3.1.0 specification.
 - [**freepublicapis.com**](https://freepublicapis.com/opensky-network-api): The catalog this library was started from.

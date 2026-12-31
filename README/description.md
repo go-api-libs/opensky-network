@@ -1,1 +1,4 @@
-Retrieve state vectors, flights, and tracks for the whole network, a particular sensor, or a specific aircraft. Rate limits apply for certain API calls, and restrictions vary for anonymous and OpenSky users.
+---
+tagline: Where the planes are, in Go
+---
+A Go client for the API of the [OpenSky Network](https://opensky-network.org), which collects what aircraft send about themselves from volunteers' receivers all over the world. It tells which planes are in the air now, where, how high and how fast, and which flights there were in the past hours.
