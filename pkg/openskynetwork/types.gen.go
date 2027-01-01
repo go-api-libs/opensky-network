@@ -164,7 +164,7 @@ func (a *State) Items(yield func(int, any) bool) {
 
 // UnmarshalJSONFrom implements [json.UnmarshalerFrom].
 func (a *State) UnmarshalJSONFrom(dec *jsontext.Decoder) error {
-	if k := dec.PeekKind(); k != jsontext.KindBeginArray {
+	if k := dec.PeekKind(); k != jsontext.KindBeginArray && k != jsontext.KindInvalid { // ReadToken says what is invalid
 		return &json.SemanticError{JSONKind: k}
 	}
 
