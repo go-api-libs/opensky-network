@@ -13,8 +13,8 @@
 		"opensky-network-api",
 		"openskynetwork"
 	],
-	"coverage": 90,
-	"devtoolVersion": "v0.0.0-20261231171411-6e3309401186",
+	"coverage": 89.6,
+	"devtoolVersion": "v0.0.0-20270101151458-701834b69179",
 	"kind": "apilib",
 	"reviewed": "2026-12-30T22:45:19Z",
 	"tools": {
